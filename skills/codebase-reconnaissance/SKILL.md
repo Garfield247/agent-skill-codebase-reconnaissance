@@ -16,37 +16,38 @@ description: >-
 
 ## 1. 核心铁律与绝对红线 (Core Redlines)
 
-1. 🚨 **宏观摸骨五步法门禁**：
-   - 坚决杜绝一进场就盲目扎入底层业务细节；
-   - 必须按序执行：`依赖拓扑摸底 -> 流量入口探测 -> 领域状态机分析 -> 示踪弹链路打穿 -> 拓扑全景沉淀`。
+1. 🚨 **宏观摸骨五步法与并行批处理门禁**：
+   - 杜绝一进场就盲目扎入底层业务细节，按序执行：`依赖拓扑摸底 -> 流量入口探测 -> 领域状态机分析 -> 示踪弹链路打穿 -> 拓扑全景总结`；
+   - **单轮并行检索**：同一摸骨阶段内无依赖的 `rg`、`fd`、配置文件读取必须在同一轮次并行调用，或委托只读 `research` 子代理完成广度摸底。
 2. 🚨 **深度限制与防认知爆仓铁律**：
-   - 首次勘测严禁全量深潜递归，限制扫描深度 `tree -L 2`；
-   - 骨架优先：优先通读 Interface/Struct 定义，折叠具体方法体。
+   - 首次勘测禁止全量深潜递归，限制目录扫描深度 `tree -L 2`；
+   - 骨架优先：优先通读 Interface/Struct/Schema 契约定义，按需展开具体方法实现。
 3. 🚨 **全谱系检索五级武器调度**：
    - 查文本关键词用 `rg`，查文件路径用 `fd`；
-   - 查复杂模式用 `ast-grep` (sg)；查符号上下游依赖用 LSP 调用层级；查代码历史演变用 `git -S` 与 `git -L`。
-4. 🚨 **零文档逆向考古三绝招**：
-   - 遇到无文档项目，优先阅读单元测试活契约、Git Commit/Blame 历史上下文与 CI/CD 真实构建底账。
+   - 查复杂语法结构用 `ast-grep` (sg)；查符号上下游依赖用 LSP 调用层级；查历史演变用 `git log -S` 与 `git log -L`。
+4. 🚨 **零文档逆向考古与禁止乱生仓库文件**：
+   - 无文档项目优先阅读单元测试活契约、Git Commit/Blame 历史上下文与 CI/CD 构建底账；
+   - **落盘克制红线**：除非用户显式要求生成架构勘测报告文档，否则勘测结论直接在对话或会话瞬态隔离区输出，**严禁未经要求在业务代码仓库根目录生成 `ARCH_RECON.md` 制造未追踪脏文件**。
 
 ---
 
-## 2. 标准开发工作流 (Standard Workflow)
+## 2. 标准勘测工作流 (Standard Workflow)
 
-1. **依赖摸底**：核对 `go.mod`/`pyproject.toml` 研判 DB/Redis/MQ 基础设施能力；
-2. **入口搜寻**：定位 HTTP/gRPC 路由表、MQ 消费者与 Cron 任务；
-3. **领域建模**：提取核心数据表与状态机枚举扭转规则；
-4. **示踪穿透**：挑选单一核心写入请求进行自顶向下垂直穿透；
-5. **卡片沉淀**：输出标准 `ARCH_RECON.md` 架构全景报告。
+1. **并行依赖摸底**：单轮并行读取 `go.mod`/`pyproject.toml`/`package.json`、`Makefile` 与 `docker-compose.yml` 研判基础设施拓扑；
+2. **流量入口搜寻**：定位 HTTP/gRPC 路由表、WebSocket 网关、MQ 消费者与 Cron 定时任务；
+3. **领域建模提取**：提取核心数据表 DDL 与核心状态机枚举流转规则；
+4. **示踪穿透验证**：挑选单一核心读写请求自顶向下垂直打穿（Handler -> Logic -> Storage）；
+5. **全景交付**：按用户意图直接输出结构化拓扑结论，或按指令落盘至指定文档路径。
 
 ---
 
 ## 3. 渐进式专业参考手册 (Progressive Disclosure References)
 
-根据具体涉及的业务场景，**按需查阅 `references/` 目录下的专门规约**，严禁将全量子文档一次性无脑全部展开：
+根据具体涉及的业务场景，**按需查阅 `references/` 目录下的专门规约**，禁止一次性全量加载：
 
 | 场景模块 | 参考子文档 | 核心涵盖规范 |
 | :--- | :--- | :--- |
 | **摸骨五步法 SOP** | [01_five_step_reconnaissance_sop.md](references/01_five_step_reconnaissance_sop.md) | • 依赖拓扑推断矩阵与流量入口定位<br>• 领域骨架分析与示踪弹垂直打穿架构图 |
 | **五级代码检索武器库** | [02_five_tier_search_weaponry.md](references/02_five_tier_search_weaponry.md) | • fd/rg 文本初筛、ast-grep 结构语法检索<br>• LSP 符号调用链、Repo-Map 与 Git 考古 |
 | **零文档逆向考古绝招** | [03_zero_doc_reverse_engineering.md](references/03_zero_doc_reverse_engineering.md) | • 测试用例活契约 (Tests-as-Docs)<br>• Commit & PR 溯源与 CI/CD 构建底账排查 |
-| **架构全景卡片模板** | [04_arch_recon_template.md](references/04_arch_recon_template.md) | • 标准 ARCH_RECON.md 架构勘测报告模板<br>• 系统技术栈、API 边界与调用链路卡片 |
+| **架构全景卡片模板** | [04_arch_recon_template.md](references/04_arch_recon_template.md) | • 标准架构勘测报告模板（按需落盘）<br>• 系统技术栈、API 边界与调用链路卡片 |
